@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sleep 45
+      - if: github.event_name == 'merge_group'
+        run: sleep 900
       - run: test ! -f FAIL
       - if: github.event_name == 'merge_group'
         run: test ! -f FAIL_MQ
